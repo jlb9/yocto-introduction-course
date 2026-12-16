@@ -1,0 +1,19 @@
+# Required: build and host-side verification
+# Run in bash from the hello-shared/ directory.
+
+export CROSS_COMPILE=aarch64-linux-gnu-
+${CROSS_COMPILE}gcc --version
+make clean
+make
+file hello libmessage.so
+${CROSS_COMPILE}readelf -d hello
+${CROSS_COMPILE}readelf -d libmessage.so
+${CROSS_COMPILE}readelf -W --dyn-syms hello
+${CROSS_COMPILE}readelf -W --dyn-syms libmessage.so
+
+# Optional: run on ARM64 hardware (NOT run by the automated verifier)
+# Replace pi@raspberrypi with your target's user and host.
+
+ssh pi@raspberrypi 'mkdir -p ~/hello-shared'
+scp hello libmessage.so pi@raspberrypi:~/hello-shared/
+ssh pi@raspberrypi 'cd ~/hello-shared && ./hello'
