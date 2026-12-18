@@ -1,0 +1,44 @@
+# Homework 2: U-Boot on a Raspberry Pi 3 Model B+
+# Run in bash from the lesson-02/ directory.
+
+# --- Part 1: build U-Boot ---
+
+git clone --depth=1 --branch v2026.07 https://github.com/u-boot/u-boot.git
+sudo apt install -y libgnutls28-dev libssl-dev
+
+export PATH=/opt/toolchains/aarch64--glibc--stable-2025.08-1/bin:$PATH
+export CROSS_COMPILE=aarch64-linux-
+export ARCH=arm64
+${CROSS_COMPILE}gcc --version
+
+cd u-boot
+make O=build rpi_arm64_defconfig
+make O=build -j$(nproc)
+cd ..
+
+mkdir -p boot
+cp u-boot/build/u-boot.bin boot/
+
+# --- Part 2: firmware files and SD card ---
+
+git clone --depth=1 --single-branch --branch master https://github.com/raspberrypi/firmware.git
+cp firmware/boot/bootcode.bin firmware/boot/start.elf firmware/boot/fixup.dat boot/
+cp firmware/boot/bcm2710-rpi-3-b-plus.dtb boot/
+cp firmware/boot/overlays/disable-bt.dtbo boot/
+# boot/config.txt: see config.txt in this directory
+
+# The card was /dev/sdd on my PC. Check with lsblk every time: this erases it.
+lsblk
+sudo umount /dev/sdd1
+sudo parted /dev/sdd --script mklabel msdos mkpart primary fat32 1MiB 100%
+sudo mkfs.vfat -F 32 /dev/sdd1
+
+sudo mkdir -p /mnt/boot
+sudo mount /dev/sdd1 /mnt/boot
+cd boot
+sudo cp bootcode.bin start.elf fixup.dat bcm2710-rpi-3-b-plus.dtb u-boot.bin config.txt /mnt/boot/
+sudo mkdir -p /mnt/boot/overlays
+sudo cp disable-bt.dtbo /mnt/boot/overlays/
+sync
+sudo umount /mnt/boot
+

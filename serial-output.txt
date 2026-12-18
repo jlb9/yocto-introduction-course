@@ -1,0 +1,37 @@
+U-Boot 2026.07 (Dec 16 2026 - 17:42:17 -0600)
+DRAM:  948 MiB
+RPI 3 Model B+ (0xa020d4)
+Core:  88 devices, 14 uclasses, devicetree: board
+MMC:   mmc@7e202000: 0, mmcnr@7e300000: 1
+Loading Environment from FAT... OK
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+Net:   No ethernet found.
+starting USB...
+USB DWC2
+Bus usb@7e980000: 4 USB Device(s) found
+       scanning usb for storage devices... 0 Storage Device(s) found
+Hit any key to stop autoboot: 0
+Card did not respond to voltage select! : -110
+Cannot persist EFI variables without system partition
+Missing RNG device for EFI_RNG_PROTOCOL
+** Booting bootflow '<NULL>' with efi_mgr
+Loading Boot0000 'mmc 0' failed
+EFI boot manager: Cannot load any image
+Boot failed (err=-14)
+Card did not respond to voltage select! : -110
+Card did not respond to voltage select! : -110
+Card did not respond to voltage select! : -110
+Card did not respond to voltage select! : -110
+lan78xx_eth Waiting for PHY auto negotiation to complete......... TIMEOUT !
+phy_startup failed
+lan78xx_eth Waiting for PHY auto negotiation to complete......... TIMEOUT !
+phy_startup failed
+Could not start lan78xx_eth
+lan78xx_eth Waiting for PHY auto negotiation to complete......... TIMEOUT !
+phy_startup failed
+lan78xx_eth Waiting for PHY auto negotiation to complete......... TIMEOUT !
+phy_startup failed
+Could not start lan78xx_eth
+U-Boot>
